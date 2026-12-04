@@ -12,8 +12,13 @@ let connectionState = 'loading';
 let serverWindow;
 let serverOrigin;
 let connectionTimer;
+let workspaceLayout = false;
 
-function setLanguage(next) {
+function sendPreference() {
+  serverWindow?.postMessage({type:'sws:language',language,viewportHeight:window.innerHeight},serverOrigin);
+}
+
+function setLanguage(next,notify=true) {
   language = next;
   document.documentElement.lang = next;
   document.title = next === 'en' ? 'SWS SHARE & SAVE | School referral program' : 'SWS SHARE & SAVE | บอกต่อ ได้ลด';
@@ -24,7 +29,7 @@ function setLanguage(next) {
   });
   connection.textContent = labels[connectionState][next === 'en' ? 1 : 0];
   try { localStorage.setItem('sws-parent-language',next); } catch (_) {}
-  serverWindow?.postMessage({type:'sws:language',language:next},serverOrigin);
+  if (notify) sendPreference();
 }
 
 function belongsToFrame(sender) {
@@ -46,24 +51,33 @@ window.addEventListener('message',event => {
       belongsToFrame(event.source)) {
     serverWindow = event.source;
     serverOrigin = event.origin;
-    setLanguage(language);
+    workspaceLayout = content.layout === 'workspace';
+    sendPreference();
     return;
   }
-  if (event.source !== serverWindow || event.origin !== serverOrigin || content.type !== 'sws:height') return;
+  if (event.source !== serverWindow || event.origin !== serverOrigin) return;
+  if (content.type === 'sws:language-changed' && ['th','en'].includes(content.language)) {
+    setLanguage(content.language,false);
+    return;
+  }
+  if (content.type !== 'sws:height') return;
   const size = content.height;
   if (!Number.isFinite(size) || size < 1) return;
   clearTimeout(connectionTimer);
+  document.body.classList.toggle('portal-workspace',workspaceLayout);
   frame.style.height = Math.ceil(size) + 'px';
   frame.hidden = false;
   connection.hidden = true;
 });
+
+window.addEventListener('resize',sendPreference);
 
 document.querySelectorAll('[data-lang]').forEach(button => {
   button.addEventListener('click',() => setLanguage(button.dataset.lang));
 });
 
 try {
-  if (!/^https:\/\/script\.google\.com\/(?:a\/[^/]+\/)?macros\/s\/[\w-]+\/exec$/.test(PARENT_WEB_APP_URL)) throw new Error();
+  if (!/^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/|macros\/)s\/[\w-]+\/exec$/.test(PARENT_WEB_APP_URL)) throw new Error();
   const url = new URL(PARENT_WEB_APP_URL);
   url.searchParams.set('view','parent');
   // Keep the iframe laid out during the handshake so the embedded form can report its height.

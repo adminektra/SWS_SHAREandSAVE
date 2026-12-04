@@ -22,6 +22,8 @@ main { padding-top: 24px; }
 #form-frame { display: block; width: 100%; height: 1px; border: 0; }
 .connection { padding: 24px; background: #fff; border: 1px solid #d7e1ee; border-radius: 14px; }
 footer { padding-block: 10px 28px; color: #506079; font-size: .84rem; text-align: center; }
+.portal-workspace > .masthead, .portal-workspace > footer { display: none; }
+.portal-workspace > main { width: 100%; padding-top: 0; }
 @media (max-width: 450px) {
   .wrapper { width: calc(100% - 20px); }
   .masthead-inner { min-height: 76px; }
