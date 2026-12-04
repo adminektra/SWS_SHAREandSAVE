@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Leelawadee UI", Tahoma, sans-serif;
+  color: #192a44;
+  background: #f1f5fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.wrapper { width: min(900px, calc(100% - 32px)); margin-inline: auto; }
+.masthead { color: #fff; background: #14294b; border-bottom: 4px solid #f2c451; }
+.masthead-inner { display: flex; gap: 12px; justify-content: space-between; align-items: center; min-height: 94px; }
+.brand { display: grid; gap: 3px; padding-block: 8px; }
+.brand-name { font-size: clamp(1rem, 3.4vw, 1.55rem); font-weight: 800; letter-spacing: .02em; }
+.brand-name span { color: #f2c451; }
+.brand-description { color: #d7e1ee; font-size: .85rem; }
+.languages { display: flex; flex: none; gap: 3px; padding: 3px; border: 1px solid #63718b; border-radius: 9px; }
+.languages button { min-height: 34px; padding: 4px 9px; border: 0; border-radius: 6px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.languages button[aria-pressed="true"] { background: #f6d06c; color: #192a44; }
+.languages button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+main { padding-top: 24px; }
+#form-frame { display: block; width: 100%; height: 1px; border: 0; }
+.connection { padding: 24px; background: #fff; border: 1px solid #d7e1ee; border-radius: 14px; }
+footer { padding-block: 10px 28px; color: #506079; font-size: .84rem; text-align: center; }
+@media (max-width: 450px) {
+  .wrapper { width: calc(100% - 20px); }
+  .masthead-inner { min-height: 76px; }
+  main { padding-top: 14px; }
+}
